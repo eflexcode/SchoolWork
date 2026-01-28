@@ -1,17 +1,77 @@
 package com.ifeanyi;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.Random;
+import java.util.Scanner;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+public class Main {
+
+    public static void main(String[] args) {
+
+        int randNum = new Random().nextInt(1, 100);
+        doGuess(randNum);
+
+        doLoopPrint();
+
+    }
+
+    private static void printHorizontalLine() {
+        System.out.print("+");
+        for (int i = 0; i <= 20; i++) {
+
+            if (i == 10) {
+                System.out.print("+");
+            } else {
+                System.out.print("-");
+            }
+
         }
+        System.out.println("+");
+    }
+
+    private static void printVerticalLine() {
+        for (int i = 0; i <= 10; i++) {
+            System.out.print("|");
+            for (int e = 0; e <= 20; e++) {
+                System.out.print(" ");
+            }
+            System.out.println("|");
+        }
+    }
+
+    private static void doLoopPrint() {
+
+        printHorizontalLine();
+        printVerticalLine();
+        printHorizontalLine();
+        printVerticalLine();
+        printHorizontalLine();
+
+    }
+
+    public static void doGuess(int rand) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Guess the random number");
+
+        String guessedInput = scanner.next();
+        int guessedNum = 0;
+
+        try {
+            guessedNum = Integer.parseInt(guessedInput);
+        } catch (Exception e) {
+            System.out.println("User input zero or character program exit");
+            System.exit(0);
+        }
+
+        if (guessedNum == rand) {
+            System.out.println("Random number gotten");
+        } else if (guessedNum == 0) {
+            System.out.println("User input is zero or character program exit");
+            System.exit(0);
+        }
+
+        doGuess(rand);
+
     }
 }
